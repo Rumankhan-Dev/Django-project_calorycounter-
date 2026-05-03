@@ -1,0 +1,91 @@
+
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row">
+
+    <!-- Profile + BMR -->
+    <div class="col-md-6">
+        <div class="card shadow p-4 mb-4">
+            <h4>User Profile</h4>
+
+            {% if profile %}
+                <p><strong>Name:</strong> {{ profile.name }}</p>
+                <p><strong>Age:</strong> {{ profile.age }}</p>
+                <p><strong>Gender:</strong> {{ profile.gender }}</p>
+                <p><strong>Height:</strong> {{ profile.height }} cm</p>
+                <p><strong>Weight:</strong> {{ profile.weight }} kg</p>
+
+                <hr>
+
+                <h5 class="text-success">
+                    Required Calories (BMR):
+                    {{ required_calories|floatformat:2 }}
+                </h5>
+
+                <h5 class="text-primary">
+                    Total Consumed Calories:
+                    {{ total_consumed }}
+                </h5>
+
+            {% else %}
+                <p>No profile found.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Daily Calories Form -->
+    <div class="col-md-6">
+        <div class="card shadow p-4 mb-4">
+            <h4>Add Daily Calories</h4>
+
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <button class="btn btn-primary w-100">
+                    Save Calories
+                </button>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<!-- Daily Calories Table -->
+<div class="card shadow p-4">
+    <h4>Daily Calories History</h4>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Item Name</th>
+                <th>Calories</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in calories %}
+            <tr>
+                <td>{{ item.item_name }}</td>
+                <td>{{ item.calorie_consumed }}</td>
+                <td>{{ item.date }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" class="text-center">
+                    No calories added yet
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
+```
